@@ -84,9 +84,13 @@ run *ARGS:
 # Run all checks (fmt, vet, test)
 check: fmt-check vet test
 
+# ~/.shell's test-progress shows the run live and keeps it (~/.local/state/test-progress);
+# without it, the plain runner
+tp := if path_exists(env_var("HOME") / ".shell/scripts/test-progress") == "true" { env_var("HOME") / ".shell/scripts/test-progress run --" } else { "" }
+
 # Run tests (all packages, or pass packages/flags, e.g. just test ./internal/dupes -run Policy)
 test *ARGS:
-    go test {{ if ARGS == "" { "./..." } else { "" } }} "$@"
+    {{ tp }} go test {{ if ARGS == "" { "./..." } else { "" } }} "$@"
 
 # Run tests with the race detector
 test-race *ARGS:

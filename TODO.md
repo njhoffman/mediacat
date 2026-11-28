@@ -2,7 +2,16 @@
 
 Open work beyond `PLAN.md` (whose Deferred section keeps the planned phase
 work). Items come from real cleanups; finished ones are ticked, and a
-finished section moves to `## Completed` at the end. Every item has a
+finished section moves to `## 1. Open issues
+
+- [ ] **TestListColumnsAndSorting fails** (p2) [bug]
+  `go test ./internal/cli -run TestListColumnsAndSorting` fails on charon (2026-11-27, on main as
+  it was, before and after `just test` moved to test-progress in 0.20.1): `list_test.go:84: unknown
+  durations should sort last: [clip.mp4 song.mp3 broken.mp4 pic.png]`. broken.mp4 (no duration)
+  sorts before pic.png; either the sort puts unknown durations ahead of non-media files, or the
+  fixture's ffprobe now reads a duration it did not before (FFmpeg changed in the 26.04 upgrade).
+
+## Completed` at the end. Every item has a
 priority, `(p1)` high, `(p2)` normal or `(p3)` low, and a category.
 
 Categories: feature bug docs test perf
